@@ -19,6 +19,8 @@ describe('Nivii Marketing & Download Website', () => {
     expect(apkLink).toHaveAttribute('href', DOWNLOAD_TARGETS.android.directUrl);
     expect(apkLink).toHaveAttribute('download', DOWNLOAD_TARGETS.android.fileName);
     expect(screen.getByRole('button', { name: /iOS App Coming Soon/i })).toBeDisabled();
+    const browserLinks = screen.getAllByRole('link', { name: /Open Nivii in Browser|Use in Browser|Open Web App/i });
+    expect(browserLinks[0]).toHaveAttribute('href', './app/');
   });
 
   it('triggers immediate download toast banner when Download Nivii is clicked', () => {

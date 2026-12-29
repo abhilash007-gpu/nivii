@@ -1,9 +1,10 @@
 # Nivii — Calm Daily Planner, Kanban & Timebox
 
-Unified repository for **Nivii** across **Desktop**, **Android**, and **Web**:
+Unified repository for **Nivii** across **Browser Web App**, **Desktop**, and **Android**:
 
-- **Live Website**: https://abhilash007-gpu.github.io/nivii/
-- **Downloads (Releases)**: https://github.com/abhilash007-gpu/nivii/releases/latest
+- **Landing & Download Site**: https://abhilash007-gpu.github.io/nivii/
+- **Use Nivii in Browser (Any Device, Local Storage)**: https://abhilash007-gpu.github.io/nivii/app/
+- **Downloads (Windows `.exe`, Mac `.dmg`, Android `.apk`)**: https://github.com/abhilash007-gpu/nivii/releases/latest
 - **Repository**: https://github.com/abhilash007-gpu/nivii
 
 ---
@@ -12,10 +13,10 @@ Unified repository for **Nivii** across **Desktop**, **Android**, and **Web**:
 
 ```text
 nivii/
-├── desktop/                     # Electron + React + Vite + electron-builder
+├── desktop/                     # Electron + React + Vite + Responsive Browser App (/app/)
 ├── android/                     # Native Android Kotlin + Jetpack Compose
-├── web/                         # Public landing website & instant download portal
-├── .github/workflows/           # Auto-deploys web/ on every push to main
+├── web/                         # Public landing website & instant download portal (/)
+├── .github/workflows/           # Auto-deploys web/ + desktop/dist (/app/) & macOS DMG releases
 ├── package.json                 # Root wrapper scripts (forwarding to desktop/)
 └── README.md
 ```
@@ -40,13 +41,14 @@ git push
 
 ## Commands
 
-### Desktop (`desktop/`)
+### Browser Web App & Desktop (`desktop/`)
 ```bash
 npm run dev:electron     # Live Electron + Vite dev mode
 npm run typecheck        # Typecheck web + Electron
 npm test                 # Run Vitest unit & UI tests
 npm run build            # Build production bundle
 npm --prefix desktop run dist:win   # Package Windows Setup .exe
+npm --prefix desktop run dist:mac   # Package macOS Universal .dmg (on macOS)
 ```
 Windows Desktop shortcut: `C:\Users\abhis\Desktop\Nivii.lnk`
 

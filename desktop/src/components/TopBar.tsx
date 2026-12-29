@@ -101,7 +101,7 @@ export function TopBar() {
             type="button"
             onClick={() => updateSettings({ hide_sidebar: !userSettings.hide_sidebar })}
             title={userSettings.hide_sidebar ? 'Show sidebar' : 'Hide sidebar'}
-            className="p-1.5 rounded-lg text-[var(--topbar-button-secondary-color)] hover:bg-[var(--topbar-button-hover-background-color)] hover:text-[var(--topbar-button-primary-color)] transition-colors"
+            className="hidden md:inline-flex p-1.5 rounded-lg text-[var(--topbar-button-secondary-color)] hover:bg-[var(--topbar-button-hover-background-color)] hover:text-[var(--topbar-button-primary-color)] transition-colors"
           >
             <PanelLeft className="w-4 h-4" />
           </button>
@@ -236,9 +236,9 @@ export function TopBar() {
             )}
           </div>
 
-          {/* Segmented Calendar | Tasks Switch */}
+          {/* Segmented Calendar | Tasks Switch (desktop/tablet; bottom nav handles mobile) */}
           <div
-            className="flex items-center rounded-lg p-0.5 border border-[var(--border-color)] bg-[var(--switch-background)]"
+            className="hidden md:flex items-center rounded-lg p-0.5 border border-[var(--border-color)] bg-[var(--switch-background)]"
             role="tablist"
             aria-label="Workspace view mode"
           >
@@ -461,7 +461,7 @@ export function TopBar() {
               type="button"
               onClick={() => updateSettings({ hide_calendar_sidebar: !userSettings.hide_calendar_sidebar })}
               title={userSettings.hide_calendar_sidebar ? 'Show Timebox' : 'Hide Timebox'}
-              className="p-1.5 rounded-lg text-[var(--topbar-button-secondary-color)] hover:bg-[var(--topbar-button-hover-background-color)] hover:text-[var(--topbar-button-primary-color)]"
+              className="hidden md:inline-flex p-1.5 rounded-lg text-[var(--topbar-button-secondary-color)] hover:bg-[var(--topbar-button-hover-background-color)] hover:text-[var(--topbar-button-primary-color)]"
             >
               <PanelRight className="w-4 h-4" />
             </button>

@@ -4,6 +4,7 @@ import {
   DOWNLOAD_TARGETS,
   REPO_URL,
   RoutePath,
+  WEB_APP_URL,
   triggerDirectDownload,
 } from '../data/siteConfig';
 
@@ -116,6 +117,11 @@ export function Footer({ onNavigate }: FooterProps) {
                 >
                   iPhone &amp; iPad (Coming soon)
                 </button>
+              </li>
+              <li>
+                <a href={WEB_APP_URL} className="font-medium text-[#640ff5] hover:underline">
+                  Browser Web App (Any device)
+                </a>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('/', 'hero-demo')} className="hover:text-[#1a1615]">

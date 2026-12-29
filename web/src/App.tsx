@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, Download, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Download, Globe, X } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { InteractivePlannerMockup } from './components/InteractivePlannerMockup';
 import { FourStepsSection, WalkthroughSection } from './components/FourStepsSection';
@@ -12,6 +12,7 @@ import {
   DOWNLOAD_TARGETS,
   DownloadTarget,
   RoutePath,
+  WEB_APP_URL,
   detectPreferredPlatform,
   triggerDirectDownload,
 } from './data/siteConfig';
@@ -154,7 +155,7 @@ export function App() {
                 for getting it all out of your head.
               </p>
 
-              {/* Primary Direct Download Buttons */}
+              {/* Primary Direct Download & Browser App Buttons */}
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
@@ -163,6 +164,12 @@ export function App() {
                 >
                   <Download className="h-4 w-4" /> Download Nivii
                 </button>
+                <a
+                  href={WEB_APP_URL}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#640ff5]/30 bg-[#ede7fe]/60 px-6 py-3.5 text-[15px] font-semibold text-[#4c0ac2] transition hover:bg-[#ede7fe]"
+                >
+                  <Globe className="h-4 w-4" /> Use in Browser
+                </a>
                 <a
                   href={DOWNLOAD_TARGETS.mac.directUrl}
                   download={DOWNLOAD_TARGETS.mac.fileName}
@@ -198,7 +205,7 @@ export function App() {
 
               {/* Works alongside / Sync badges */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[13px] text-[#757170]">
-                <span>Local-first on Windows, Mac &amp; Android (iOS soon) · Syncs calendar view with</span>
+                <span>Works in any browser (local storage) · Windows, Mac &amp; Android (iOS soon) ·</span>
                 <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#ece7df] bg-white px-2.5 py-1 text-[12px] font-medium text-[#453f3d]">
                   Google
                 </span>

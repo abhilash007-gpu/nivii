@@ -14,6 +14,7 @@ export const GITHUB_REPO = 'nivii';
 export const RELEASE_TAG = 'v1.0.0';
 export const REPO_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
 export const RELEASES_BASE_URL = `${REPO_URL}/releases/download/${RELEASE_TAG}`;
+export const WEB_APP_URL = './app/';
 
 export interface DownloadTarget {
   id: 'windows' | 'mac' | 'android' | 'ios' | 'web';

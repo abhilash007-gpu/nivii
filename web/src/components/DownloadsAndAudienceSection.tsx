@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Apple, CheckCircle2, Clock, Download, ExternalLink, Laptop, Smartphone } from 'lucide-react';
+import { Apple, CheckCircle2, Clock, Download, ExternalLink, Globe, Laptop, Smartphone } from 'lucide-react';
 import {
   AUDIENCE_TABS,
   DOWNLOAD_TARGETS,
   DownloadTarget,
   RELEASE_TAG,
-  REPO_URL,
+  WEB_APP_URL,
   triggerDirectDownload,
 } from '../data/siteConfig';
 
@@ -50,7 +50,7 @@ export function DownloadsAndAudienceSection({
                 { id: 'mac' as const, label: 'Mac' },
                 { id: 'android' as const, label: 'Android' },
                 { id: 'ios' as const, label: 'iOS (Soon)' },
-                { id: 'web' as const, label: 'Web Demo' },
+                { id: 'web' as const, label: 'Web Browser' },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -233,44 +233,59 @@ export function DownloadsAndAudienceSection({
                   <Clock className="h-4 w-4" /> iOS App Coming Soon
                 </button>
                 <a
-                  href={REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#757170] hover:text-[#1a1615]"
+                  href={WEB_APP_URL}
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#640ff5] hover:underline"
                 >
-                  Follow progress <ExternalLink className="h-3.5 w-3.5" />
+                  Use Browser Version on Safari →
                 </a>
               </div>
             </div>
           </div>
 
-          {deviceTab === 'web' && (
-            <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#ece7df] bg-[#faf9f5] p-5 sm:flex-row">
-              <div>
-                <p className="font-semibold text-[#1a1615]">Want to test the workflow in your browser first?</p>
-                <p className="text-[13.5px] text-[#5c5f6b]">
-                  Try our live interactive workspace right at the top of the page or inspect the source on GitHub.
-                </p>
+          {/* Highlighted Browser Version Card (Any Device, Stored Locally in Browser) */}
+          <div
+            className={`card-warm-shadow mt-6 flex flex-col items-start justify-between gap-6 rounded-[26px] border p-7 transition sm:flex-row sm:items-center ${
+              deviceTab === 'web'
+                ? 'border-[#640ff5] bg-[#f8f5ff]'
+                : 'border-[#ece7df] bg-[#faf9f5]'
+            }`}
+          >
+            <div className="max-w-[640px]">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#ede7fe] text-[#640ff5]">
+                  <Globe className="h-4 w-4" />
+                </span>
+                <span className="rounded-full bg-[#ede7fe] px-3 py-0.5 text-[11.5px] font-semibold text-[#640ff5]">
+                  Any Device · Zero Install
+                </span>
+                <span className="rounded-full bg-white px-3 py-0.5 text-[11.5px] font-medium text-[#5c5f6b] border border-[#e6e1d8]">
+                  100% Stored Locally in Browser
+                </span>
               </div>
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={onJumpToDemo}
-                  className="rounded-full bg-[#0d0d0d] px-4 py-2 text-[13.5px] font-semibold text-white"
-                >
-                  Open Live Demo ↑
-                </button>
-                <a
-                  href={REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-[#d6cfc4] bg-white px-4 py-2 text-[13.5px] font-medium text-[#1a1615]"
-                >
-                  GitHub Repo
-                </a>
-              </div>
+              <h3 className="font-editorial mt-3 text-[26px] font-bold text-[#1a1615]">
+                Nivii Web App — Use right in your browser
+              </h3>
+              <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#5c5f6b]">
+                Run the full Nivii workspace on Windows, Mac, Linux, Chromebook, Android, or iPhone/iPad Safari. Every task, list, timebox, and timer saves automatically inside your browser’s local storage with JSON export/import anytime.
+              </p>
             </div>
-          )}
+
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <a
+                href={WEB_APP_URL}
+                className="inline-flex items-center gap-2 rounded-full bg-[#640ff5] px-6 py-3 text-[14.5px] font-semibold text-white shadow-sm transition hover:bg-[#5208d4] active:scale-[0.98]"
+              >
+                <Globe className="h-4 w-4" /> Open Nivii in Browser →
+              </a>
+              <button
+                type="button"
+                onClick={onJumpToDemo}
+                className="rounded-full border border-[#d6cfc4] bg-white px-4 py-3 text-[13.5px] font-medium text-[#1a1615] hover:border-[#1a1615]"
+              >
+                Quick Preview ↑
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

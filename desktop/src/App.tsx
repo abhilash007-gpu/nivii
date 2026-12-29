@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Brain, CalendarDays, CheckSquare2, Clock, Plus } from 'lucide-react';
 import { Toaster } from 'sonner';
 import { AnalyticsModal } from '@/components/AnalyticsModal';
 import { CalendarMainView } from '@/components/CalendarMainView';
@@ -15,6 +16,7 @@ import { TimeboxSidebar } from '@/components/TimeboxSidebar';
 import { TodayFocusView } from '@/components/TodayFocusView';
 import { TopBar } from '@/components/TopBar';
 import { SearchModal, ShortcutsModal, TrashModal } from '@/components/UtilityModals';
+import { useIsMobile } from '@/lib/useIsMobile';
 import { getTasksForContainer, usePlannerStore } from '@/store/plannerStore';
 
 function resolveEffectiveTheme(pref: 'light' | 'dark' | 'system'): 'light' | 'dark' {
@@ -35,10 +37,13 @@ function getHashRoute(): string {
 export function App() {
   const userTheme = usePlannerStore((s) => s.userSettings.user_theme);
   const mode = usePlannerStore((s) => s.userSettings.mode);
+  const kanbanAnchorDate = usePlannerStore((s) => s.ui.kanbanAnchorDate);
   const setActiveModal = usePlannerStore((s) => s.setActiveModal);
   const updateSettings = usePlannerStore((s) => s.updateSettings);
 
+  const isMobile = useIsMobile();
   const [route, setRoute] = useState(getHashRoute);
+  const [mobileTab, setMobileTab] = useState<'tasks' | 'braindump' | 'timebox' | 'calendar'>('tasks');
 
   // Hash navigation listener for standalone floating-timer & quick-capture routes
   useEffect(() => {
@@ -201,25 +206,83 @@ export function App() {
   return (
     <div
       id="app-container"
-      className="h-screen w-screen flex overflow-hidden bg-[var(--background)] text-[var(--text-primary)]"
+      className="h-screen w-screen flex overflow-hidden bg-[var(--background)] text-[var(--text-primary)] relative"
       data-testid="nivii-workspace"
     >
-      {/* Left Brain Dump / Lists / Due Dates / Templates Sidebar */}
-      <LeftSidebar />
+      {/* Left Brain Dump / Lists / Due Dates / Templates Sidebar (Desktop/Tablet) */}
+      {!isMobile && <LeftSidebar />}
 
       {/* Center Workspace Column: TopBar + Active Mode View */}
       <div className="flex-1 min-w-0 h-full flex flex-col overflow-hidden">
         <TopBar />
 
         <div className="flex-1 min-h-0 flex overflow-hidden">
-          {mode === 'kanban' && <KanbanBoard />}
-          {mode === 'calendar' && <CalendarMainView />}
-          {mode === 'today' && <TodayFocusView />}
+          {isMobile ? (
+            <>
+              {mobileTab === 'tasks' && <KanbanBoard singleDayColumn />}
+              {mobileTab === 'braindump' && <LeftSidebar fullWidth />}
+              {mobileTab === 'timebox' && <TimeboxSidebar fullWidth dateOverride={kanbanAnchorDate} hideHeader />}
+              {mobileTab === 'calendar' && <CalendarMainView />}
+            </>
+          ) : (
+            <>
+              {mode === 'kanban' && <KanbanBoard />}
+              {mode === 'calendar' && <CalendarMainView />}
+              {mode === 'today' && <TodayFocusView />}
 
-          {/* Right Timebox Sidebar (shown in Kanban mode when uncollapsed) */}
-          {mode === 'kanban' && <TimeboxSidebar />}
+              {/* Right Timebox Sidebar (shown in Kanban mode when uncollapsed) */}
+              {mode === 'kanban' && <TimeboxSidebar />}
+            </>
+          )}
         </div>
       </div>
+
+      {/* Responsive Mobile Pill Bottom Nav + Quick Capture FAB for Phone Browsers */}
+      {isMobile && (
+        <div
+          className="fixed bottom-4 inset-x-3 z-40 flex items-center justify-center gap-2 pointer-events-none"
+          data-testid="mobile-browser-nav"
+        >
+          <nav
+            aria-label="Mobile workspace tabs"
+            className="pointer-events-auto flex items-center gap-1 rounded-full border border-[var(--border-color)] bg-[var(--modal-background-color)]/95 backdrop-blur-md px-2 py-1.5 shadow-xl"
+          >
+            {[
+              { id: 'tasks' as const, label: 'Tasks', icon: CheckSquare2 },
+              { id: 'braindump' as const, label: 'Braindump', icon: Brain },
+              { id: 'timebox' as const, label: 'Timebox', icon: Clock },
+              { id: 'calendar' as const, label: 'Calendar', icon: CalendarDays },
+            ].map((item) => {
+              const Icon = item.icon;
+              const active = mobileTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setMobileTab(item.id)}
+                  className={`flex flex-col items-center justify-center rounded-full px-3 py-1 text-[10.5px] font-medium transition-colors ${
+                    active
+                      ? 'bg-[var(--tabbar-active-pill-bg)] text-[var(--primary-color)] font-semibold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 mb-0.5" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <button
+            type="button"
+            aria-label="Quick capture task"
+            onClick={() => setActiveModal('quick_capture')}
+            className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-[var(--primary-color)] text-white shadow-xl"
+          >
+            <Plus className="w-5 h-5" />
+          </button>
+        </div>
+      )}
 
       {/* Overlays, Timers & Modals */}
       <FloatingTimerWidget />

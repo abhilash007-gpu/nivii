@@ -21,7 +21,7 @@ import { toast } from 'sonner';
 
 const LIST_ICON_PRESETS = ['📝', '📌', '🌿', '💡', '📚', '🎯', '⚡', '🏡'];
 
-export function LeftSidebar() {
+export function LeftSidebar({ fullWidth = false }: { fullWidth?: boolean }) {
   const fullState = usePlannerStore((s) => s);
   const userSettings = usePlannerStore((s) => s.userSettings);
   const lists = usePlannerStore((s) => s.lists);
@@ -116,7 +116,7 @@ export function LeftSidebar() {
     window.addEventListener('mouseup', onUp);
   }
 
-  if (hidden) return null;
+  if (!fullWidth && hidden) return null;
 
   const activeListMeta =
     activeListId === 'brain_dump'
@@ -132,8 +132,10 @@ export function LeftSidebar() {
 
   return (
     <aside
-      className="relative shrink-0 h-full flex flex-col bg-[var(--background)] border-r border-[var(--border-color)] select-none"
-      style={{ width: userSettings.sidebar_width || 265 }}
+      className={`relative h-full flex flex-col bg-[var(--background)] select-none ${
+        fullWidth ? 'w-full flex-1 pb-20' : 'shrink-0 border-r border-[var(--border-color)]'
+      }`}
+      style={fullWidth ? undefined : { width: userSettings.sidebar_width || 265 }}
       data-testid="left-sidebar"
     >
       {/* Top Minimal Wordmark Header (matching uploaded Desktop UI) */}

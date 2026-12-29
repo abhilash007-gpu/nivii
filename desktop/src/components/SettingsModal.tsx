@@ -90,16 +90,16 @@ export function SettingsModal() {
       data-testid="settings-modal"
     >
       <div
-        className="w-full max-w-4xl h-[620px] max-h-[88vh] rounded-2xl border border-[var(--border-color)] bg-[var(--modal-background-color)] shadow-2xl overflow-hidden flex"
+        className="w-full max-w-4xl h-[620px] max-h-[88vh] rounded-2xl border border-[var(--border-color)] bg-[var(--modal-background-color)] shadow-2xl overflow-hidden flex flex-col sm:flex-row"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Left Navigation Sidebar */}
-        <div className="w-56 shrink-0 bg-[var(--settings-sidebar-background-color)] border-r border-[var(--border-color)] p-4 flex flex-col justify-between">
+        {/* Left Navigation Sidebar (horizontal scroll bar on phones) */}
+        <div className="w-full sm:w-56 shrink-0 bg-[var(--settings-sidebar-background-color)] border-b sm:border-b-0 sm:border-r border-[var(--border-color)] p-3 sm:p-4 flex flex-col justify-between">
           <div>
-            <div className="px-2 pb-4 mb-2 border-b border-[var(--border-color)]">
+            <div className="hidden sm:block px-2 pb-4 mb-2 border-b border-[var(--border-color)]">
               <NiviiWordmark compact />
             </div>
-            <nav className="flex flex-col gap-1">
+            <nav className="flex flex-row sm:flex-col gap-1 overflow-x-auto sm:overflow-visible">
               {SETTINGS_NAV.map((item) => {
                 const Icon = item.icon;
                 const active = section === item.id;
@@ -108,7 +108,7 @@ export function SettingsModal() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveModal('settings', item.id)}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-left transition-colors ${
+                    className={`flex items-center gap-2 sm:gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-left whitespace-nowrap transition-colors ${
                       active
                         ? 'bg-[var(--option-hover-background-color)] text-[var(--primary-color)] font-semibold'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--option-hover-background-color)]/60'
@@ -121,7 +121,7 @@ export function SettingsModal() {
               })}
             </nav>
           </div>
-          <div className="px-2 text-[11px] text-[var(--text-faint)]">Nivii v1.0.0</div>
+          <div className="hidden sm:block px-2 text-[11px] text-[var(--text-faint)]">Nivii v1.0.0</div>
         </div>
 
         {/* Right Content */}
@@ -440,7 +440,7 @@ export function SettingsModal() {
                 <div className="rounded-xl bg-[var(--message-background)] p-4 text-[var(--text-secondary)]">
                   {window.niviiDesktop
                     ? `Running inside Nivii Desktop (${window.niviiDesktop.platform}) with strict context isolation & global shortcuts.`
-                    : 'Running in Web Browser mode. Launch via Electron (`npm run dev:electron`) for system tray, Always-on-Top window, and standalone Quick Capture.'}
+                    : 'Running in Web Browser mode. All tasks, Brain Dump lists, timeboxes, and settings are stored locally in your browser (localStorage) — export or import JSON anytime in Account & Data.'}
                 </div>
 
                 {window.niviiDesktop && (
@@ -497,7 +497,13 @@ export function SettingsModal() {
 
             {section === 'data' && (
               <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-3">
+                <div className="rounded-xl border border-[var(--border-color)] bg-[var(--background)] p-3.5 text-[var(--text-secondary)] leading-relaxed">
+                  <div className="font-semibold text-[var(--text-primary)] mb-1">
+                    Local-First Storage (Offline & Private)
+                  </div>
+                  Your workspace data stays directly on this device inside your browser’s local storage. Export a JSON backup anytime to transfer to Windows Desktop, Mac, or Android.
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => void exportWorkspaceBackup()}

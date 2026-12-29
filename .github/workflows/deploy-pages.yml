@@ -1,10 +1,11 @@
-name: Deploy Nivii Website to GitHub Pages
+name: Deploy Nivii Website and Browser App to GitHub Pages
 
 on:
   push:
     branches: ["main"]
     paths:
       - "web/**"
+      - "desktop/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -28,19 +29,27 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: |
+            web/package-lock.json
+            desktop/package-lock.json
       - name: Install dependencies
-        run: npm --prefix web ci
-      - name: Typecheck and test
-        run: npm --prefix web run typecheck && npm --prefix web test
-      - name: Build static site
-        run: npm --prefix web run build
+        run: npm --prefix web ci && npm --prefix desktop ci
+      - name: Typecheck and test web + browser app
+        run: npm --prefix web run typecheck && npm --prefix web test && npm --prefix desktop run typecheck && npm --prefix desktop test
+      - name: Build website and browser web app bundle
+        run: |
+          npm --prefix web run build
+          npm --prefix desktop run build:web
+          rm -rf _site
+          mkdir -p _site/app
+          cp -r web/dist/* _site/
+          cp -r desktop/dist/* _site/app/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web/dist
+          path: _site
 
   deploy:
     environment:

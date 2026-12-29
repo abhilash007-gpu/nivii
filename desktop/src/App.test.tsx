@@ -102,7 +102,34 @@ describe('Nivii App integration', () => {
     unmount();
 
     window.location.hash = '#/quick-capture';
-    render(<App />);
+    const qcRender = render(<App />);
     expect(screen.getByTestId('quick-capture-panel')).toBeInTheDocument();
+    qcRender.unmount();
+
+    // Responsive mobile phone viewport mode renders single-day column + mobile bottom bar + persists to localStorage
+    const origMatchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('max-width'),
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
+
+    try {
+      window.location.hash = '';
+      render(<App />);
+      expect(screen.getByTestId('mobile-browser-nav')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Braindump' }));
+      expect(screen.getByTestId('left-sidebar')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Timebox' }));
+      expect(screen.getByTestId('timebox-sidebar')).toBeInTheDocument();
+      expect(window.localStorage.getItem('nivii_planner_state_v1')).not.toBeNull();
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
   });
 });

@@ -12,7 +12,7 @@ import {
   usePlannerStore,
 } from '@/store/plannerStore';
 
-export function KanbanBoard() {
+export function KanbanBoard({ singleDayColumn = false }: { singleDayColumn?: boolean }) {
   const fullState = usePlannerStore((s) => s);
   const kanbanAnchorDate = usePlannerStore((s) => s.ui.kanbanAnchorDate);
   const daysVisible = usePlannerStore((s) => s.userSettings.kanban_days_visible || 4);
@@ -24,8 +24,13 @@ export function KanbanBoard() {
   const [dragOverDate, setDragOverDate] = useState<string | null>(null);
 
   const dayColumns = useMemo(
-    () => getVisibleDatesFromStart(kanbanAnchorDate, Math.max(1, Math.min(7, daysVisible)), showWeekends),
-    [kanbanAnchorDate, daysVisible, showWeekends]
+    () =>
+      getVisibleDatesFromStart(
+        kanbanAnchorDate,
+        singleDayColumn ? 1 : Math.max(1, Math.min(7, daysVisible)),
+        showWeekends,
+      ),
+    [kanbanAnchorDate, daysVisible, showWeekends, singleDayColumn]
   );
 
   function handleDrop(e: React.DragEvent, dateKey: string) {
@@ -113,7 +118,7 @@ export function KanbanBoard() {
               </div>
 
               {/* Tasks Scroll List */}
-              <div className="flex-1 overflow-y-auto pr-0.5 flex flex-col gap-2.5">
+              <div className={`flex-1 overflow-y-auto pr-0.5 flex flex-col gap-2.5 ${singleDayColumn ? 'pb-20' : ''}`}>
                 <InlineTaskCreator
                   containerId={dateKey}
                   placeholder="Add a task"
