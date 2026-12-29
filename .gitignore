@@ -1,0 +1,28 @@
+# Node / Desktop
+node_modules/
+desktop/node_modules/
+desktop/dist/
+desktop/dist-electron/
+desktop/release/
+desktop/*.tsbuildinfo
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+
+# Android / Gradle / Signing
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# OS / Editor / Temp / Test Artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+playwright-report/
+test-results/

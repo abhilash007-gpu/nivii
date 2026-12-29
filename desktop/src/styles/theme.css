@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  --ellie-sans: 'Inter', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --primary-color: #640ff5;
+  --primary-color-hover: #4200b0;
+  --background: #ffffff;
+  --text-primary: #172b4d;
+  --text-secondary: #7a7a7a;
+  --text-faint: #a9a9a9;
+  --link-color: #156aff;
+  --topbar-background-color: #ffffff;
+  --kanban-background-color: #fafbfd;
+  --tabbar-border-top: none;
+  --tabbar-active-pill-bg: #f0f0f0;
+  --card-background-color: #ffffff;
+  --card-border-color: #efefef;
+  --card-box-shadow: 0 1px 1px #efefef;
+  --card-border-radius: 14px;
+  --border-color: #ededed;
+  --actively-selected-border-color: #c8d9ff;
+  --time-estimate-background: #f5f5f5;
+  --time-estimate-color: #585858;
+  --topbar-button-third-color: #b9b9b9;
+  --topbar-button-secondary-color: #444444;
+  --topbar-button-primary-color: #000000;
+  --topbar-button-hover-background-color: #efefef;
+  --topbar-button-background-color-filled: #ffffff;
+  --topbar-button-border: 1px solid #e5e5e5;
+  --topbar-border-bottom: 1px solid rgba(112, 112, 112, 0.1);
+  --sidebar-border: 1px solid rgba(112, 112, 112, 0.1);
+  --calendar-background-color: #ffffff;
+  --calendar-border-color: #dddddd;
+  --calendar-event-border-color: #d1d1d1;
+  --calendar-text-color: #3c4043;
+  --calendar-evnt-box-shadow-color: #ffffff;
+  --calendar-sidebar-time-color: #898989;
+  --calendar-header-color: #676767;
+  --placeholder-color: #dadce0;
+  --option-hover-background-color: #ededed;
+  --option-border-color: #dedede;
+  --complete-button-border: 1.5px solid #d3d3d3;
+  --complete-button-completed-background: #00bb3a;
+  --switch-option-active-background: #ffffff;
+  --switch-option-active-color: #131313;
+  --switch-option-color: rgba(106, 106, 106, 0.88);
+  --switch-background: #f5f5f5;
+  --modal-background-color: #ffffff;
+  --modal-overlay-background: rgba(0, 0, 0, 0.28);
+  --modal-section-divider: #eaeaea;
+  --settings-sidebar-background-color: #fbfbfb;
+  --settings-sidebar-border-right: 1px solid #eeeeee;
+  --button-color: #404040;
+  --button-background-color: #ffffff;
+  --button-border: 1px solid #d5d5d5;
+  --button-hover-color: #9100c1;
+  --button-hover-background-color: #fcf6ff;
+  --button-hover-border: 1px solid #d3b2ff;
+  --message-background: #f6f6f6;
+  --divider-color: #e5e5e5;
+  --timer-background: #202020;
+  --timer-primary-color: #ffffff;
+  --timer-control-hover-background: #f0f0f0;
+  --timer-control-hover-color: #111111;
+  --scrollbar-track: #f0f0f0;
+  --scrollbar-thumb: #cccccc;
+  --scrollbar-thumb-hover: #999999;
+  --suggestions-mention-background: #ffffff;
+  --suggestions-mention-focused-background: #e9e9e9;
+  --suggestions-mention-border: 1px solid #e9e9e9;
+  --label-mention-background: #ffd9bf;
+  --date-mention-background: #e1bfff;
+  --duration-mention-background: #ffe8bf;
+  --list-mention-background: #bfe4ff;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --primary-color: #9a5fff;
+  --primary-color-hover: #7a2ffb;
+  --background: #121314;
+  --text-primary: #ffffff;
+  --text-secondary: #8a8a93;
+  --text-faint: #7a7a7a;
+  --link-color: #5b9bff;
+  --topbar-background-color: #141415;
+  --kanban-background-color: #141415;
+  --tabbar-border-top: 1px solid #222222;
+  --tabbar-active-pill-bg: #2a2a2c;
+  --card-background-color: #222225;
+  --card-border-color: rgba(255, 255, 255, 0.06);
+  --card-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.35);
+  --border-color: #393939;
+  --actively-selected-border-color: #606060;
+  --time-estimate-background: #3f3f3f;
+  --time-estimate-color: #d1d1d1;
+  --topbar-button-third-color: #979797;
+  --topbar-button-secondary-color: #b4b4b4;
+  --topbar-button-primary-color: #ffffff;
+  --topbar-button-hover-background-color: #313131;
+  --topbar-button-background-color-filled: transparent;
+  --topbar-button-border: 1px solid #494949;
+  --topbar-border-bottom: 1px solid rgba(50, 50, 50, 0.87);
+  --sidebar-border: 1px solid rgba(39, 39, 39, 0.87);
+  --calendar-background-color: #1a1a1c;
+  --calendar-border-color: #303033;
+  --calendar-event-border-color: #525256;
+  --calendar-text-color: #c9c9c9;
+  --calendar-evnt-box-shadow-color: #1a1a1c;
+  --calendar-sidebar-time-color: #797979;
+  --calendar-header-color: #a0a0a0;
+  --placeholder-color: #5a5a5a;
+  --option-hover-background-color: #3a3a3a;
+  --option-border-color: #676767;
+  --complete-button-border: 1.5px solid #979797;
+  --complete-button-completed-background: #00922d;
+  --switch-option-active-background: #1f1f1f;
+  --switch-option-active-color: #ffffff;
+  --switch-option-color: rgba(255, 255, 255, 0.88);
+  --switch-background: #2f2f32;
+  --modal-background-color: #1f1f1f;
+  --modal-overlay-background: rgba(0, 0, 0, 0.56);
+  --modal-section-divider: rgba(255, 255, 255, 0.09);
+  --settings-sidebar-background-color: #242526;
+  --settings-sidebar-border-right: 1px solid #383838;
+  --button-color: #bcbcbc;
+  --button-background-color: #1f1f1f;
+  --button-border: 1px solid #373737;
+  --button-hover-color: #d868fd;
+  --button-hover-background-color: #222222;
+  --button-hover-border: 1px solid #d868fd;
+  --message-background: #262626;
+  --divider-color: #4b4b4b;
+  --timer-background: #ffffff;
+  --timer-primary-color: #000000;
+  --timer-control-hover-background: #e5e5e5;
+  --timer-control-hover-color: #111111;
+  --scrollbar-track: #2b2b2b;
+  --scrollbar-thumb: #555555;
+  --scrollbar-thumb-hover: #888888;
+  --suggestions-mention-background: #181818;
+  --suggestions-mention-focused-background: #282828;
+  --suggestions-mention-border: 1px solid #2a2a2a;
+  --label-mention-background: #993e00;
+  --date-mention-background: #6300ba;
+  --duration-mention-background: #b87600;
+  --list-mention-background: #0079d2;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--ellie-sans);
+  color: var(--text-primary);
+  background-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.nivii-standalone-transparent {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Nivii card & Ellie visual fidelity classes */
+.nivii-card {
+  background-color: var(--card-background-color);
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-box-shadow);
+  transition: border-color 140ms ease, box-shadow 140ms ease, opacity 180ms ease;
+}
+
+.nivii-card:hover {
+  border-color: var(--actively-selected-border-color);
+}
+
+.nivii-card.is-selected {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+
+.nivii-card.is-complete .nivii-card-title {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.nivii-card.is-complete {
+  opacity: 0.72;
+}
+
+.nivii-check {
+  border: var(--complete-button-border);
+  border-radius: 6px;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+
+.nivii-check.is-complete {
+  background-color: var(--complete-button-completed-background);
+  border-color: var(--complete-button-completed-background);
+  color: #ffffff;
+}
+
+.nivii-check:hover:not(.is-complete) {
+  border-color: var(--primary-color);
+}
+
+.nivii-drag-region {
+  -webkit-app-region: drag;
+}
+
+.nivii-no-drag {
+  -webkit-app-region: no-drag;
+}
