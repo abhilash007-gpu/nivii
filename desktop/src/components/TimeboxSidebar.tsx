@@ -413,7 +413,7 @@ export function TimeboxSidebar({
       </div>
 
       {/* Bottom Minimal Calendar Event Trigger */}
-      <div className="border-t border-[var(--border-color)] px-3 py-2 flex items-center justify-between text-xs shrink-0">
+      <div className={`border-t border-[var(--border-color)] px-3 py-2 flex items-center justify-between text-xs shrink-0 ${fullWidth ? 'pb-20' : ''}`}>
         {addingEventOpen ? (
           <form onSubmit={handleCreateEventSubmit} className="w-full flex flex-col gap-1.5">
             <input
