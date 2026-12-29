@@ -1,0 +1,285 @@
+import React, { useState } from 'react';
+import { CheckCircle2, Download, ExternalLink, Laptop, Smartphone } from 'lucide-react';
+import {
+  AUDIENCE_TABS,
+  DOWNLOAD_TARGETS,
+  DownloadTarget,
+  RELEASE_TAG,
+  REPO_URL,
+  triggerDirectDownload,
+} from '../data/siteConfig';
+
+interface DownloadsAndAudienceProps {
+  onDownloadTriggered: (target: DownloadTarget) => void;
+  onJumpToDemo: () => void;
+}
+
+export function DownloadsAndAudienceSection({
+  onDownloadTriggered,
+  onJumpToDemo,
+}: DownloadsAndAudienceProps) {
+  const [deviceTab, setDeviceTab] = useState<'windows' | 'android' | 'web'>('windows');
+  const [activeAudienceId, setActiveAudienceId] = useState<string>(AUDIENCE_TABS[0].id);
+
+  const activeAudience = AUDIENCE_TABS.find((a) => a.id === activeAudienceId) ?? AUDIENCE_TABS[0];
+
+  const handleDownload = (e: React.MouseEvent, target: DownloadTarget) => {
+    e.preventDefault();
+    triggerDirectDownload(target);
+    onDownloadTriggered(target);
+  };
+
+  return (
+    <>
+      {/* Works on all your devices / Download Center */}
+      <section id="downloads" className="py-20">
+        <div className="mx-auto max-w-[1040px] px-6">
+          <div className="text-center">
+            <h2 className="font-editorial text-[36px] font-bold text-[#1a1615] sm:text-[44px]">
+              Works on all your devices
+            </h2>
+            <p className="mx-auto mt-3 max-w-[540px] text-[16px] text-[#5c5f6b]">
+              One calm planner on your Windows desktop and Android phone. Click below to download Nivii {RELEASE_TAG} directly.
+            </p>
+
+            {/* Device Preview Tabs */}
+            <div className="mt-7 inline-flex rounded-full border border-[#e6e1d8] bg-[#faf9f5] p-1">
+              {[
+                { id: 'windows' as const, label: 'Windows Desktop' },
+                { id: 'android' as const, label: 'Android Phone' },
+                { id: 'web' as const, label: 'Interactive Web Demo' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setDeviceTab(t.id)}
+                  className={`rounded-full px-4 py-1.5 text-[13.5px] font-medium transition ${
+                    deviceTab === t.id ? 'bg-[#1a1615] text-white shadow-sm' : 'text-[#453f3d] hover:text-[#1a1615]'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Primary 2-Column Instant Download Cards */}
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {/* Windows Card */}
+            <div
+              className={`card-warm-shadow flex flex-col justify-between rounded-[26px] border p-7 transition ${
+                deviceTab === 'windows'
+                  ? 'border-[#640ff5] bg-[#fffdf7]'
+                  : 'border-[#ece7df] bg-[#fffdf7]'
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ede7fe] text-[#640ff5]">
+                    <Laptop className="h-5 w-5" />
+                  </div>
+                  <span className="rounded-full bg-[#f4f1ee] px-3 py-1 font-mono text-[11.5px] text-[#453f3d]">
+                    {RELEASE_TAG} · Windows
+                  </span>
+                </div>
+                <h3 className="font-editorial mt-5 text-[28px] font-bold text-[#1a1615]">
+                  {DOWNLOAD_TARGETS.windows.headline}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#5c5f6b]">
+                  {DOWNLOAD_TARGETS.windows.subtitle}
+                </p>
+                <p className="mt-3 text-[12.5px] text-[#757170]">{DOWNLOAD_TARGETS.windows.requirements}</p>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href={DOWNLOAD_TARGETS.windows.directUrl}
+                  download={DOWNLOAD_TARGETS.windows.fileName}
+                  onClick={(e) => handleDownload(e, DOWNLOAD_TARGETS.windows)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0d0d0d] px-6 py-3 text-[14.5px] font-semibold text-white transition hover:bg-[#2a2725] active:scale-[0.98]"
+                >
+                  <Download className="h-4 w-4" /> Download for Windows (.exe)
+                </a>
+                <a
+                  href={DOWNLOAD_TARGETS.windows.fallbackPageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#757170] hover:text-[#1a1615]"
+                >
+                  Release notes <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Android Card */}
+            <div
+              className={`card-warm-shadow flex flex-col justify-between rounded-[26px] border p-7 transition ${
+                deviceTab === 'android'
+                  ? 'border-[#0a84ff] bg-[#fffdf7]'
+                  : 'border-[#ece7df] bg-[#fffdf7]'
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e3f2fd] text-[#0a84ff]">
+                    <Smartphone className="h-5 w-5" />
+                  </div>
+                  <span className="rounded-full bg-[#f4f1ee] px-3 py-1 font-mono text-[11.5px] text-[#453f3d]">
+                    {RELEASE_TAG} · APK
+                  </span>
+                </div>
+                <h3 className="font-editorial mt-5 text-[28px] font-bold text-[#1a1615]">
+                  {DOWNLOAD_TARGETS.android.headline}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#5c5f6b]">
+                  {DOWNLOAD_TARGETS.android.subtitle}
+                </p>
+                <p className="mt-3 text-[12.5px] text-[#757170]">{DOWNLOAD_TARGETS.android.requirements}</p>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href={DOWNLOAD_TARGETS.android.directUrl}
+                  download={DOWNLOAD_TARGETS.android.fileName}
+                  onClick={(e) => handleDownload(e, DOWNLOAD_TARGETS.android)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#640ff5] px-6 py-3 text-[14.5px] font-semibold text-white transition hover:bg-[#5208d4] active:scale-[0.98]"
+                >
+                  <Download className="h-4 w-4" /> Download Android APK (.apk)
+                </a>
+                <a
+                  href={DOWNLOAD_TARGETS.android.fallbackPageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#757170] hover:text-[#1a1615]"
+                >
+                  Checksums <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {deviceTab === 'web' && (
+            <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#ece7df] bg-[#faf9f5] p-5 sm:flex-row">
+              <div>
+                <p className="font-semibold text-[#1a1615]">Want to test the workflow in your browser first?</p>
+                <p className="text-[13.5px] text-[#5c5f6b]">
+                  Try our live interactive workspace right at the top of the page or inspect the source on GitHub.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={onJumpToDemo}
+                  className="rounded-full bg-[#0d0d0d] px-4 py-2 text-[13.5px] font-semibold text-white"
+                >
+                  Open Live Demo ↑
+                </button>
+                <a
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-[#d6cfc4] bg-white px-4 py-2 text-[13.5px] font-medium text-[#1a1615]"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Built for how you plan */}
+      <section id="audiences" className="py-20">
+        <div className="mx-auto max-w-[1000px] px-6">
+          <div className="text-center">
+            <h2 className="font-editorial text-[34px] font-bold text-[#1a1615] sm:text-[42px]">
+              Built for how you plan
+            </h2>
+            <p className="mx-auto mt-3 max-w-[540px] text-[16px] text-[#5c5f6b]">
+              Professionals, students, parents, teachers, and builders all run calmer days in Nivii.
+            </p>
+
+            {/* Audience Filter Chips */}
+            <div className="mt-7 flex flex-wrap justify-center gap-2">
+              {AUDIENCE_TABS.map((tab) => {
+                const active = tab.id === activeAudience.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveAudienceId(tab.id)}
+                    className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${
+                      active
+                        ? 'border-[#1a1615] bg-[#1a1615] text-white shadow-sm'
+                        : 'border-[#e6e1d8] bg-[#fffdf7] text-[#453f3d] hover:border-[#c8c3bb]'
+                    }`}
+                  >
+                    {tab.emoji} {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Active Audience Showcase */}
+          <div className="card-warm-shadow mt-8 grid grid-cols-1 gap-8 rounded-[28px] border border-[#ece7df] bg-[#fffdf7] p-7 lg:grid-cols-12 lg:p-10">
+            <div className="lg:col-span-6">
+              <p className="text-[12.5px] font-bold uppercase tracking-wider text-[#640ff5]">
+                {activeAudience.eyebrow}
+              </p>
+              <h3 className="font-editorial mt-2 text-[28px] font-bold leading-snug text-[#1a1615]">
+                {activeAudience.headline}
+              </h3>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-[#5c5f6b]">
+                {activeAudience.summary}
+              </p>
+
+              <div className="mt-6 space-y-3">
+                {activeAudience.steps.map((st, idx) => (
+                  <div key={st} className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#fde7ae] text-[12px] font-bold text-[#1a1615]">
+                      {idx + 1}
+                    </span>
+                    <p className="text-[14px] leading-relaxed text-[#453f3d]">{st}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#ece7df] bg-white p-5 lg:col-span-6">
+              <div className="mb-3 flex items-center justify-between border-b border-[#f0ece5] pb-2.5">
+                <span className="text-[13px] font-bold text-[#1a1615]">Today’s Calm Plan</span>
+                <span className="flex items-center gap-1 text-[11.5px] font-medium text-[#2aa876]">
+                  <CheckCircle2 className="h-3.5 w-3.5" /> Realistic schedule
+                </span>
+              </div>
+              <div className="space-y-2.5">
+                {activeAudience.previewTasks.map((pt) => (
+                  <div
+                    key={pt.title}
+                    className="flex items-center justify-between rounded-xl border border-[#ece7df] bg-[#fcfbf8] p-3"
+                  >
+                    <div>
+                      <p className="text-[13.5px] font-semibold text-[#1a1615]">{pt.title}</p>
+                      <div className="mt-1 flex items-center gap-2 text-[11.5px] text-[#757170]">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: pt.color }}
+                        />
+                        <span>{pt.tag}</span>
+                        <span>· {pt.time}</span>
+                      </div>
+                    </div>
+                    <span className="rounded bg-[#f4f1ee] px-2 py-0.5 font-mono text-[11.5px] text-[#453f3d]">
+                      {pt.duration}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

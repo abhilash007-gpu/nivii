@@ -1,65 +1,67 @@
-# Nivii — Local-First Daily Planner, Kanban & Timebox
+# Nivii — Calm Daily Planner, Kanban & Timebox
 
-Nivii is organized into two standalone applications:
+Unified repository for **Nivii** across **Desktop**, **Android**, and **Web**:
 
-- **`desktop/`** — Electron + React + Vite + TypeScript desktop app (`Windows`, `macOS`, `Linux`)
-- **`android/`** — Native Android Kotlin + Jetpack Compose app (`minSdk = 26`, `targetSdk = 35`)
+- **Live Website**: https://abhilash007-gpu.github.io/nivii/
+- **Downloads (Releases)**: https://github.com/abhilash007-gpu/nivii/releases/latest
+- **Repository**: https://github.com/abhilash007-gpu/nivii
 
 ---
 
-## Project Layout
+## Folder Structure
 
 ```text
 nivii/
-├── desktop/        # Electron + React desktop app (src/, electron/, assets/, scripts/)
-├── android/        # Native Android Kotlin + Compose app (app/, gradle/)
-├── package.json    # Root convenience scripts forwarding to desktop/
+├── desktop/                     # Electron + React + Vite + electron-builder
+├── android/                     # Native Android Kotlin + Jetpack Compose
+├── web/                         # Public landing website & instant download portal
+├── .github/workflows/           # Auto-deploys web/ on every push to main
+├── package.json                 # Root wrapper scripts (forwarding to desktop/)
 └── README.md
 ```
 
 ---
 
-## Desktop (`desktop/`)
+## Customizing the Website (`web/`)
 
-Run commands either from the repository root (`npm ...`) or directly inside `desktop/`:
+All personal creator details, social links, testimonials, optional sections, pricing toggles, and release URLs live in one editable file:
+
+- [`web/src/data/siteConfig.ts`](web/src/data/siteConfig.ts)
+
+After editing, push to GitHub and GitHub Pages updates automatically:
 
 ```bash
-# Install dependencies (if needed)
-npm --prefix desktop install
-
-# Run web dev server
-npm run dev
-
-# Launch full Electron desktop app in dev mode
-npm run dev:electron
-
-# Build production bundle & launch desktop app
-npm run build
-npm run start:electron
-
-# Typecheck & run Vitest suite
-npm run typecheck
-npm test
+git add .
+git commit -m "update website details"
+git push
 ```
-
-Desktop shortcut on Windows: `C:\Users\abhis\Desktop\Nivii.lnk`
 
 ---
 
-## Android (`android/`)
+## Commands
 
-Built with Kotlin, Jetpack Compose, and Gradle (`JAVA_HOME` JDK 17 + Android SDK):
+### Desktop (`desktop/`)
+```bash
+npm run dev:electron     # Live Electron + Vite dev mode
+npm run typecheck        # Typecheck web + Electron
+npm test                 # Run Vitest unit & UI tests
+npm run build            # Build production bundle
+npm --prefix desktop run dist:win   # Package Windows Setup .exe
+```
+Windows Desktop shortcut: `C:\Users\abhis\Desktop\Nivii.lnk`
 
+### Website (`web/`)
+```bash
+npm --prefix web run dev
+npm --prefix web run typecheck
+npm --prefix web test
+npm --prefix web run build
+```
+
+### Android (`android/`)
 ```powershell
 cd android
 $env:JAVA_HOME = "C:\Users\abhis\AppData\Local\Android\jdk-17"
 $env:ANDROID_HOME = "C:\Users\abhis\AppData\Local\Android\Sdk"
-
-# Run JVM unit tests, Android Lint, and build debug APK
-.\gradlew.bat testDebugUnitTest lintDebug assembleDebug --no-daemon
-
-# Install debug APK onto a USB-connected Android device
-& "$env:ANDROID_HOME\platform-tools\adb.exe" install -r "app\build\outputs\apk\debug\app-debug.apk"
+.\gradlew.bat testDebugUnitTest lintDebug assembleDebug assembleRelease --no-daemon
 ```
-
-Generated APK location: `android\app\build\outputs\apk\debug\app-debug.apk`
