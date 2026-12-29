@@ -185,7 +185,7 @@ const pngEntries = sizes.map((size) => ({
   png: encodePng(size, size, renderNiviiIconRgba(size)),
 }));
 
-const icon256 = pngEntries.find((e) => e.size === 256).png;
-fs.writeFileSync(path.join(assetsDir, 'nivii.png'), icon256);
+const icon512 = encodePng(512, 512, renderNiviiIconRgba(512));
+fs.writeFileSync(path.join(assetsDir, 'nivii.png'), icon512);
 fs.writeFileSync(path.join(assetsDir, 'nivii.ico'), buildIcoFromPngs(pngEntries));
-console.log('Generated assets/nivii.png and assets/nivii.ico');
+console.log('Generated assets/nivii.png (512x512) and assets/nivii.ico');

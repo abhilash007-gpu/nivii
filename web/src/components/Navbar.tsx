@@ -57,7 +57,7 @@ export function Navbar({ currentRoute, onNavigate, onPrimaryDownload }: NavbarPr
             onClick={() => onNavigate('/', 'downloads')}
             className="text-[14.5px] font-medium text-[#453f3d] transition-colors hover:text-[#1a1615]"
           >
-            Android app
+            Downloads
           </button>
           <button
             type="button"

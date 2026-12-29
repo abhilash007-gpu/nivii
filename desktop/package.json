@@ -14,6 +14,7 @@
     "build:web": "tsc -b && vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
     "dist:win": "npm run build && electron-builder --win --x64",
+    "dist:mac": "npm run build && electron-builder --mac",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -76,6 +77,21 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "artifactName": "Nivii-Desktop-Setup-${version}.exe"
+    },
+    "mac": {
+      "icon": "assets/nivii.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "artifactName": "Nivii-Desktop-Mac-${version}.dmg"
     }
   }
 }

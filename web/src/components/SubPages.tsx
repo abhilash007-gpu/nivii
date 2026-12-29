@@ -154,7 +154,7 @@ export function PricingPage({ onBack, onDownload }: { onBack: () => void; onDown
         <div className="mt-6 grid grid-cols-1 gap-2.5 text-[14px] text-[#453f3d] sm:grid-cols-2">
           {[
             'Unlimited tasks, lists & Brain Dump',
-            'Windows Desktop & Android APK downloads',
+            'Windows, Mac & Android downloads (iOS soon)',
             'Interactive Hourly Timebox & Pomodoro timer',
             'Recurring rules, subtasks & task templates',
             'Daily Planning, Shutdown & Analytics',
@@ -173,7 +173,7 @@ export function PricingPage({ onBack, onDownload }: { onBack: () => void; onDown
             onClick={onDownload}
             className="inline-flex items-center gap-2 rounded-full bg-[#0d0d0d] px-6 py-3 text-[14.5px] font-semibold text-white"
           >
-            <Download className="h-4 w-4" /> Download Windows & Android Free
+            <Download className="h-4 w-4" /> Download Windows, Mac &amp; Android Free
           </button>
         </div>
       </div>
@@ -293,7 +293,7 @@ export function FeaturesPage({ onBack, onDownload }: { onBack: () => void; onDow
       </button>
       <h1 className="font-editorial text-[40px] font-bold text-[#1a1615]">Everything inside Nivii</h1>
       <p className="mt-2 text-[16px] text-[#5c5f6b]">
-        Built identically across Windows Desktop (Electron + React) and Native Android (Kotlin + Jetpack Compose).
+        Available on Windows, macOS, and Native Android (iPhone &amp; iPad coming soon).
       </p>
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
         {POWER_FEATURES.map((f) => (
@@ -314,6 +314,17 @@ export function FeaturesPage({ onBack, onDownload }: { onBack: () => void; onDow
           className="inline-flex items-center gap-2 rounded-full bg-[#0d0d0d] px-6 py-3 text-[14.5px] font-semibold text-white"
         >
           <Download className="h-4 w-4" /> Download Windows
+        </a>
+        <a
+          href={DOWNLOAD_TARGETS.mac.directUrl}
+          download={DOWNLOAD_TARGETS.mac.fileName}
+          onClick={(e) => {
+            e.preventDefault();
+            triggerDirectDownload(DOWNLOAD_TARGETS.mac);
+          }}
+          className="inline-flex items-center gap-2 rounded-full bg-[#1a1615] px-6 py-3 text-[14.5px] font-semibold text-white"
+        >
+          <Download className="h-4 w-4" /> Download Mac (.dmg)
         </a>
         <a
           href={DOWNLOAD_TARGETS.android.directUrl}

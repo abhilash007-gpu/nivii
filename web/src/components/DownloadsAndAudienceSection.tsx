@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Download, ExternalLink, Laptop, Smartphone } from 'lucide-react';
+import { Apple, CheckCircle2, Clock, Download, ExternalLink, Laptop, Smartphone } from 'lucide-react';
 import {
   AUDIENCE_TABS,
   DOWNLOAD_TARGETS,
@@ -18,13 +18,14 @@ export function DownloadsAndAudienceSection({
   onDownloadTriggered,
   onJumpToDemo,
 }: DownloadsAndAudienceProps) {
-  const [deviceTab, setDeviceTab] = useState<'windows' | 'android' | 'web'>('windows');
+  const [deviceTab, setDeviceTab] = useState<'windows' | 'mac' | 'android' | 'ios' | 'web'>('windows');
   const [activeAudienceId, setActiveAudienceId] = useState<string>(AUDIENCE_TABS[0].id);
 
   const activeAudience = AUDIENCE_TABS.find((a) => a.id === activeAudienceId) ?? AUDIENCE_TABS[0];
 
   const handleDownload = (e: React.MouseEvent, target: DownloadTarget) => {
     e.preventDefault();
+    if (!target.available) return;
     triggerDirectDownload(target);
     onDownloadTriggered(target);
   };
@@ -38,16 +39,18 @@ export function DownloadsAndAudienceSection({
             <h2 className="font-editorial text-[36px] font-bold text-[#1a1615] sm:text-[44px]">
               Works on all your devices
             </h2>
-            <p className="mx-auto mt-3 max-w-[540px] text-[16px] text-[#5c5f6b]">
-              One calm planner on your Windows desktop and Android phone. Click below to download Nivii {RELEASE_TAG} directly.
+            <p className="mx-auto mt-3 max-w-[580px] text-[16px] text-[#5c5f6b]">
+              One calm planner on Windows, Mac, and Android — with iPhone &amp; iPad coming soon. Click any platform below to download Nivii {RELEASE_TAG} directly.
             </p>
 
             {/* Device Preview Tabs */}
-            <div className="mt-7 inline-flex rounded-full border border-[#e6e1d8] bg-[#faf9f5] p-1">
+            <div className="mt-7 inline-flex flex-wrap justify-center gap-1 rounded-full border border-[#e6e1d8] bg-[#faf9f5] p-1">
               {[
-                { id: 'windows' as const, label: 'Windows Desktop' },
-                { id: 'android' as const, label: 'Android Phone' },
-                { id: 'web' as const, label: 'Interactive Web Demo' },
+                { id: 'windows' as const, label: 'Windows' },
+                { id: 'mac' as const, label: 'Mac' },
+                { id: 'android' as const, label: 'Android' },
+                { id: 'ios' as const, label: 'iOS (Soon)' },
+                { id: 'web' as const, label: 'Web Demo' },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -63,14 +66,12 @@ export function DownloadsAndAudienceSection({
             </div>
           </div>
 
-          {/* Primary 2-Column Instant Download Cards */}
+          {/* 2x2 Platform Download Cards */}
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Windows Card */}
             <div
               className={`card-warm-shadow flex flex-col justify-between rounded-[26px] border p-7 transition ${
-                deviceTab === 'windows'
-                  ? 'border-[#640ff5] bg-[#fffdf7]'
-                  : 'border-[#ece7df] bg-[#fffdf7]'
+                deviceTab === 'windows' ? 'border-[#640ff5] bg-[#fffdf7]' : 'border-[#ece7df] bg-[#fffdf7]'
               }`}
             >
               <div>
@@ -111,12 +112,54 @@ export function DownloadsAndAudienceSection({
               </div>
             </div>
 
+            {/* Mac Card */}
+            <div
+              className={`card-warm-shadow flex flex-col justify-between rounded-[26px] border p-7 transition ${
+                deviceTab === 'mac' ? 'border-[#1a1615] bg-[#fffdf7]' : 'border-[#ece7df] bg-[#fffdf7]'
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f4f1ee] text-[#1a1615]">
+                    <Apple className="h-5 w-5" />
+                  </div>
+                  <span className="rounded-full bg-[#f4f1ee] px-3 py-1 font-mono text-[11.5px] text-[#453f3d]">
+                    {RELEASE_TAG} · macOS
+                  </span>
+                </div>
+                <h3 className="font-editorial mt-5 text-[28px] font-bold text-[#1a1615]">
+                  {DOWNLOAD_TARGETS.mac.headline}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#5c5f6b]">
+                  {DOWNLOAD_TARGETS.mac.subtitle}
+                </p>
+                <p className="mt-3 text-[12.5px] text-[#757170]">{DOWNLOAD_TARGETS.mac.requirements}</p>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href={DOWNLOAD_TARGETS.mac.directUrl}
+                  download={DOWNLOAD_TARGETS.mac.fileName}
+                  onClick={(e) => handleDownload(e, DOWNLOAD_TARGETS.mac)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1a1615] px-6 py-3 text-[14.5px] font-semibold text-white transition hover:bg-[#332e2c] active:scale-[0.98]"
+                >
+                  <Download className="h-4 w-4" /> Download for Mac (.dmg)
+                </a>
+                <a
+                  href={DOWNLOAD_TARGETS.mac.fallbackPageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#757170] hover:text-[#1a1615]"
+                >
+                  Release notes <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
             {/* Android Card */}
             <div
               className={`card-warm-shadow flex flex-col justify-between rounded-[26px] border p-7 transition ${
-                deviceTab === 'android'
-                  ? 'border-[#0a84ff] bg-[#fffdf7]'
-                  : 'border-[#ece7df] bg-[#fffdf7]'
+                deviceTab === 'android' ? 'border-[#0a84ff] bg-[#fffdf7]' : 'border-[#ece7df] bg-[#fffdf7]'
               }`}
             >
               <div>
@@ -152,7 +195,50 @@ export function DownloadsAndAudienceSection({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[13px] font-medium text-[#757170] hover:text-[#1a1615]"
                 >
-                  Checksums <ExternalLink className="h-3.5 w-3.5" />
+                  Release notes <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* iPhone & iPad (iOS) Coming Soon Card */}
+            <div
+              className={`card-warm-shadow flex flex-col justify-between rounded-[26px] border p-7 transition ${
+                deviceTab === 'ios' ? 'border-[#d6cfc4] bg-[#faf9f5]' : 'border-[#ece7df] bg-[#faf9f5]'
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fde7ae] text-[#1a1615]">
+                    <Apple className="h-5 w-5" />
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#fde7ae] px-3 py-1 text-[11.5px] font-semibold text-[#1a1615]">
+                    <Clock className="h-3 w-3" /> Coming Soon
+                  </span>
+                </div>
+                <h3 className="font-editorial mt-5 text-[28px] font-bold text-[#1a1615]">
+                  {DOWNLOAD_TARGETS.ios.headline}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#5c5f6b]">
+                  {DOWNLOAD_TARGETS.ios.subtitle}
+                </p>
+                <p className="mt-3 text-[12.5px] text-[#757170]">{DOWNLOAD_TARGETS.ios.requirements}</p>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-[#d6cfc4] bg-white px-6 py-3 text-[14.5px] font-semibold text-[#757170]"
+                >
+                  <Clock className="h-4 w-4" /> iOS App Coming Soon
+                </button>
+                <a
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#757170] hover:text-[#1a1615]"
+                >
+                  Follow progress <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>

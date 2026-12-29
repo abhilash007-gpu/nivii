@@ -16,7 +16,7 @@ export const REPO_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
 export const RELEASES_BASE_URL = `${REPO_URL}/releases/download/${RELEASE_TAG}`;
 
 export interface DownloadTarget {
-  id: 'windows' | 'android' | 'mac' | 'web';
+  id: 'windows' | 'mac' | 'android' | 'ios' | 'web';
   label: string;
   headline: string;
   subtitle: string;
@@ -27,7 +27,7 @@ export interface DownloadTarget {
   available: boolean;
 }
 
-export const DOWNLOAD_TARGETS: Record<'windows' | 'android', DownloadTarget> = {
+export const DOWNLOAD_TARGETS: Record<'windows' | 'mac' | 'android' | 'ios', DownloadTarget> = {
   windows: {
     id: 'windows',
     label: 'Windows',
@@ -37,6 +37,17 @@ export const DOWNLOAD_TARGETS: Record<'windows' | 'android', DownloadTarget> = {
     directUrl: `${RELEASES_BASE_URL}/Nivii-Desktop-Setup-1.0.0.exe`,
     fallbackPageUrl: `${REPO_URL}/releases/tag/${RELEASE_TAG}`,
     requirements: 'Windows 10 / 11 (64-bit) · Local-first storage',
+    available: true,
+  },
+  mac: {
+    id: 'mac',
+    label: 'macOS',
+    headline: 'Nivii for Mac',
+    subtitle: 'Native Universal desktop app for Apple Silicon & Intel Macs with full offline workspace.',
+    fileName: 'Nivii-Desktop-Mac-1.0.0.dmg',
+    directUrl: `${RELEASES_BASE_URL}/Nivii-Desktop-Mac-1.0.0.dmg`,
+    fallbackPageUrl: `${REPO_URL}/releases/tag/${RELEASE_TAG}`,
+    requirements: 'macOS 12+ (Apple Silicon M1–M4 & Intel) · Universal DMG',
     available: true,
   },
   android: {
@@ -50,17 +61,34 @@ export const DOWNLOAD_TARGETS: Record<'windows' | 'android', DownloadTarget> = {
     requirements: 'Android 8.0+ (API 26+) · Offline-ready APK',
     available: true,
   },
+  ios: {
+    id: 'ios',
+    label: 'iPhone & iPad',
+    headline: 'Nivii for iOS',
+    subtitle: 'Native iPhone & iPad planner with Today widgets, Timebox & live Focus Timer.',
+    fileName: '',
+    directUrl: '',
+    fallbackPageUrl: `${REPO_URL}`,
+    requirements: 'iOS & iPadOS · Currently in development',
+    available: false,
+  },
 };
 
-export function detectPreferredPlatform(userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : ''): 'windows' | 'android' {
+export function detectPreferredPlatform(userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : ''): 'windows' | 'mac' | 'android' | 'ios' {
   if (/android/i.test(userAgent)) {
     return 'android';
+  }
+  if (/iphone|ipad|ipod/i.test(userAgent)) {
+    return 'ios';
+  }
+  if (/macintosh|mac os x/i.test(userAgent)) {
+    return 'mac';
   }
   return 'windows';
 }
 
 export function triggerDirectDownload(target: DownloadTarget): void {
-  if (typeof document === 'undefined') return;
+  if (typeof document === 'undefined' || !target.available || !target.directUrl) return;
   const link = document.createElement('a');
   link.href = target.directUrl;
   link.download = target.fileName;

@@ -84,6 +84,19 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
+                  href={DOWNLOAD_TARGETS.mac.directUrl}
+                  download={DOWNLOAD_TARGETS.mac.fileName}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    triggerDirectDownload(DOWNLOAD_TARGETS.mac);
+                  }}
+                  className="hover:text-[#1a1615]"
+                >
+                  Mac (.dmg)
+                </a>
+              </li>
+              <li>
+                <a
                   href={DOWNLOAD_TARGETS.android.directUrl}
                   download={DOWNLOAD_TARGETS.android.fileName}
                   onClick={(e) => {
@@ -94,6 +107,15 @@ export function Footer({ onNavigate }: FooterProps) {
                 >
                   Android (.apk)
                 </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/', 'downloads')}
+                  className="text-[#757170] hover:text-[#1a1615]"
+                >
+                  iPhone &amp; iPad (Coming soon)
+                </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('/', 'hero-demo')} className="hover:text-[#1a1615]">

@@ -57,6 +57,11 @@ export function App() {
   const handlePrimaryDownload = () => {
     const preferred = detectPreferredPlatform();
     const target = DOWNLOAD_TARGETS[preferred];
+    if (!target.available) {
+      navigate('/', 'downloads');
+      setDownloadBanner(target);
+      return;
+    }
     triggerDirectDownload(target);
     setDownloadBanner(target);
   };
@@ -80,18 +85,28 @@ export function App() {
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#4ade80]" />
               <div>
                 <p className="text-[14px] font-semibold">
-                  Starting download: {downloadBanner.fileName}
+                  {downloadBanner.available
+                    ? `Starting download: ${downloadBanner.fileName}`
+                    : 'Nivii for iPhone & iPad is coming soon'}
                 </p>
                 <p className="mt-1 text-[12px] text-white/75">
-                  Need another platform? Switch cleanly between{' '}
+                  Available now on{' '}
                   <a
                     href={DOWNLOAD_TARGETS.windows.directUrl}
                     download={DOWNLOAD_TARGETS.windows.fileName}
                     className="underline"
                   >
                     Windows (.exe)
-                  </a>{' '}
-                  or{' '}
+                  </a>
+                  ,{' '}
+                  <a
+                    href={DOWNLOAD_TARGETS.mac.directUrl}
+                    download={DOWNLOAD_TARGETS.mac.fileName}
+                    className="underline"
+                  >
+                    Mac (.dmg)
+                  </a>
+                  , and{' '}
                   <a
                     href={DOWNLOAD_TARGETS.android.directUrl}
                     download={DOWNLOAD_TARGETS.android.fileName}
@@ -149,6 +164,18 @@ export function App() {
                   <Download className="h-4 w-4" /> Download Nivii
                 </button>
                 <a
+                  href={DOWNLOAD_TARGETS.mac.directUrl}
+                  download={DOWNLOAD_TARGETS.mac.fileName}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    triggerDirectDownload(DOWNLOAD_TARGETS.mac);
+                    setDownloadBanner(DOWNLOAD_TARGETS.mac);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#d6cfc4] bg-white px-5 py-3 text-[14.5px] font-medium text-[#1a1615] transition hover:border-[#1a1615]"
+                >
+                  Mac (.dmg)
+                </a>
+                <a
                   href={DOWNLOAD_TARGETS.android.directUrl}
                   download={DOWNLOAD_TARGETS.android.fileName}
                   onClick={(e) => {
@@ -160,11 +187,18 @@ export function App() {
                 >
                   Android APK
                 </a>
+                <button
+                  type="button"
+                  onClick={() => navigate('/', 'downloads')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#fde7ae] px-4 py-2 text-[13px] font-semibold text-[#1a1615] transition hover:bg-[#fbd97b]"
+                >
+                  iOS Coming Soon
+                </button>
               </div>
 
               {/* Works alongside / Sync badges */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[13px] text-[#757170]">
-                <span>Local-first on Windows & Android · Syncs calendar view with</span>
+                <span>Local-first on Windows, Mac &amp; Android (iOS soon) · Syncs calendar view with</span>
                 <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#ece7df] bg-white px-2.5 py-1 text-[12px] font-medium text-[#453f3d]">
                   Google
                 </span>

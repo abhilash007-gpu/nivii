@@ -10,11 +10,15 @@ describe('Nivii Marketing & Download Website', () => {
     expect(screen.getByText(/Nivii — Interactive Live Preview/i)).toBeInTheDocument();
 
     const winLink = screen.getByRole('link', { name: /Download for Windows/i });
+    const macLink = screen.getByRole('link', { name: /Download for Mac/i });
     const apkLink = screen.getByRole('link', { name: /Download Android APK/i });
     expect(winLink).toHaveAttribute('href', DOWNLOAD_TARGETS.windows.directUrl);
     expect(winLink).toHaveAttribute('download', DOWNLOAD_TARGETS.windows.fileName);
+    expect(macLink).toHaveAttribute('href', DOWNLOAD_TARGETS.mac.directUrl);
+    expect(macLink).toHaveAttribute('download', DOWNLOAD_TARGETS.mac.fileName);
     expect(apkLink).toHaveAttribute('href', DOWNLOAD_TARGETS.android.directUrl);
     expect(apkLink).toHaveAttribute('download', DOWNLOAD_TARGETS.android.fileName);
+    expect(screen.getByRole('button', { name: /iOS App Coming Soon/i })).toBeDisabled();
   });
 
   it('triggers immediate download toast banner when Download Nivii is clicked', () => {
@@ -27,8 +31,10 @@ describe('Nivii Marketing & Download Website', () => {
     anchorClickSpy.mockRestore();
   });
 
-  it('detects Android user agents and lets users add tasks interactively in the preview', () => {
+  it('detects Android, Mac, Windows, and iOS user agents and lets users add tasks interactively', () => {
     expect(detectPreferredPlatform('Mozilla/5.0 (Linux; Android 14)')).toBe('android');
+    expect(detectPreferredPlatform('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)')).toBe('mac');
+    expect(detectPreferredPlatform('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toBe('ios');
     expect(detectPreferredPlatform('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('windows');
 
     render(<App />);

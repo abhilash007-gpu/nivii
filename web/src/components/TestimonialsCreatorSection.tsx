@@ -164,7 +164,7 @@ export function CreatorAndBottomCta({
             </button>
           </div>
           <p className="mt-4 text-[13.5px] text-[#757170]">
-            Windows Desktop (.exe) & Native Android (.apk). Open source & local-first.
+            Windows (.exe), Mac (.dmg) &amp; Android (.apk) · iPhone &amp; iPad coming soon.
           </p>
         </div>
       </section>

@@ -1,0 +1,45 @@
+name: Build and Upload macOS Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install desktop dependencies
+        run: npm --prefix desktop ci
+
+      - name: Run desktop typecheck and unit tests
+        run: npm --prefix desktop run typecheck && npm --prefix desktop test
+
+      - name: Build macOS Universal DMG
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm --prefix desktop run dist:mac
+
+      - name: Upload DMG to Release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then TAG="v1.0.0"; fi
+          DMG_FILE="$(ls desktop/release/*.dmg | head -n 1)"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Nivii $TAG" --notes "Nivii Desktop & Android release"
+          gh release upload "$TAG" "$DMG_FILE" --clobber
